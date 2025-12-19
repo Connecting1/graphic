@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="SOURCES">
+      <UniqueIdentifier>{3d92c9b1-70ef-47f4-a6b3-1ebf68a34774}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SOURCES\12 - DX">
+      <UniqueIdentifier>{40987f67-1a6b-4863-959b-b7525f36d9f8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Z_MAIN">
+      <UniqueIdentifier>{24be5474-0b95-4b26-860e-04242ba4acfd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SOURCES\01 - UTIL_GLFW">
+      <UniqueIdentifier>{49900990-a911-4fe9-be63-83b869e8c75a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SOURCES\11 - GL">
+      <UniqueIdentifier>{fc288a41-aa2a-4783-ad09-80834115706c}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="cpp\main.cpp">
+      <Filter>Z_MAIN</Filter>
+    </ClCompile>
+    <ClCompile Include="cpp\GLFW_UI.cpp">
+      <Filter>SOURCES\01 - UTIL_GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="cpp\GO_Mesh.cpp">
+      <Filter>SOURCES\01 - UTIL_GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="cpp\GL\GLAD\glad.c">
+      <Filter>SOURCES\11 - GL</Filter>
+    </ClCompile>
+    <ClCompile Include="cpp\GL\GL_Func.cpp">
+      <Filter>SOURCES\11 - GL</Filter>
+    </ClCompile>
+    <ClCompile Include="cpp\GL\GL_Main.cpp">
+      <Filter>SOURCES\11 - GL</Filter>
+    </ClCompile>
+    <ClCompile Include="cpp\DX\DDSTextureLoader.cpp">
+      <Filter>SOURCES\12 - DX</Filter>
+    </ClCompile>
+    <ClCompile Include="cpp\DX\DX_Func.cpp">
+      <Filter>SOURCES\12 - DX</Filter>
+    </ClCompile>
+    <ClCompile Include="cpp\DX\DX_Main.cpp">
+      <Filter>SOURCES\12 - DX</Filter>
+    </ClCompile>
+    <ClCompile Include="cpp\GL\GL_SL.cpp">
+      <Filter>SOURCES\11 - GL</Filter>
+    </ClCompile>
+    <ClCompile Include="cpp\User_Input.cpp">
+      <Filter>SOURCES\01 - UTIL_GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="cpp\DX\DX_SL.cpp">
+      <Filter>SOURCES\12 - DX</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="cpp\GO_Mesh.h">
+      <Filter>SOURCES\01 - UTIL_GLFW</Filter>
+    </ClInclude>
+    <ClInclude Include="cpp\DX\DDSTextureLoader.h">
+      <Filter>SOURCES\12 - DX</Filter>
+    </ClInclude>
+    <ClInclude Include="cpp\GL\GL_Obj.h">
+      <Filter>SOURCES\11 - GL</Filter>
+    </ClInclude>
+    <ClInclude Include="cpp\DX\DX_Obj.h">
+      <Filter>SOURCES\12 - DX</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
