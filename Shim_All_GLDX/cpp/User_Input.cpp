@@ -135,12 +135,12 @@ mat4 Get_Link2_WorldMatrix( void )
 {
 	mat4 base = Get_Link1_WorldMatrix();
 
-	// Link1의 오른쪽 끝으로 이동 후 관절 회전
-	mat4 toJoint1 = translate( mat4(1.0f), vec3(1.0f, 0.0f, 0.0f) );	// 큐브 크기만큼 이동
+	// Link1 오른쪽 끝(관절 위치)으로 이동 → 회전 → Link2 중심으로 이동
+	mat4 toJoint = translate( mat4(1.0f), vec3(0.5f, 0.0f, 0.0f) );	// Link1 반쪽 (관절 위치)
 	mat4 jointRot = rotate( mat4(1.0f), joint1_angle, vec3(0.0f, 0.0f, 1.0f) );	// Z축 회전
-	mat4 toCenter = translate( mat4(1.0f), vec3(0.5f, 0.0f, 0.0f) );	// 큐브 중심으로
+	mat4 toCenter = translate( mat4(1.0f), vec3(0.5f, 0.0f, 0.0f) );	// Link2 반쪽 (중심으로)
 
-	return base * toJoint1 * jointRot * toCenter;
+	return base * toJoint * jointRot * toCenter;
 }
 
 // Link3 (Joint2) - Link2에 연결, Z/C로 회전
@@ -148,16 +148,14 @@ mat4 Get_Link3_WorldMatrix( void )
 {
 	mat4 base = Get_Link1_WorldMatrix();
 
-	// Link2까지의 변환
-	mat4 toJoint1 = translate( mat4(1.0f), vec3(1.0f, 0.0f, 0.0f) );
+	// Link1 → Joint1 → Link2 → Joint2 → Link3 중심
+	mat4 toJoint1 = translate( mat4(1.0f), vec3(0.5f, 0.0f, 0.0f) );	// Link1 반쪽
 	mat4 joint1Rot = rotate( mat4(1.0f), joint1_angle, vec3(0.0f, 0.0f, 1.0f) );
-	mat4 link2 = translate( mat4(1.0f), vec3(1.0f, 0.0f, 0.0f) );	// Link2 길이
-
-	// Joint2 회전
+	mat4 toJoint2 = translate( mat4(1.0f), vec3(1.0f, 0.0f, 0.0f) );	// Link2 전체 (Joint2 위치)
 	mat4 joint2Rot = rotate( mat4(1.0f), joint2_angle, vec3(0.0f, 0.0f, 1.0f) );
-	mat4 toCenter = translate( mat4(1.0f), vec3(0.5f, 0.0f, 0.0f) );
+	mat4 toCenter = translate( mat4(1.0f), vec3(0.5f, 0.0f, 0.0f) );	// Link3 반쪽
 
-	return base * toJoint1 * joint1Rot * link2 * joint2Rot * toCenter;
+	return base * toJoint1 * joint1Rot * toJoint2 * joint2Rot * toCenter;
 }
 
 
