@@ -216,6 +216,25 @@ XMMATRIX Get_ArcBall_DX( void )
 }
 
 
+// ë¡œë´‡íŒ” Link Matrix getter (User_Input.cppì—ì„œ ì •ì˜)
+void Fill_Link2_Matrix( float f[16] );
+void Fill_Link3_Matrix( float f[16] );
+
+XMMATRIX Get_Link2_DX( void )
+{
+	float mat[16];
+	Fill_Link2_Matrix( mat );
+	return XMMATRIX( mat );
+}
+
+XMMATRIX Get_Link3_DX( void )
+{
+	float mat[16];
+	Fill_Link3_Matrix( mat );
+	return XMMATRIX( mat );
+}
+
+
 
 // Defined in GLFW_UI.cpp for common usage... 2023-10-26
 float Get_My_Time( void );	//float Get_DX_Time( void );
@@ -240,7 +259,7 @@ XMMATRIX Orbit_Motion( void )
 // Constant Buffer to be passed to Shaders --> Currently used for two kinds of shaders
 // The order of the members of this structure must be same in Shader Code
 
-// HLSLÀÇ CB_InLoop DX CPU-side ±¸Á¶Ã¼
+// HLSLï¿½ï¿½ CB_InLoop DX CPU-side ï¿½ï¿½ï¿½ï¿½Ã¼
 struct alignas(16) CB_InLoop
 {
 	XMMATRIX  MVP;				// ...(64 byte)
@@ -319,6 +338,14 @@ void DXOBJ::Update_Shader( ID3D11DeviceContext* g_pImmediateContext )
 
 		case WMTYPE::ARCBALL:
 			WorldMatrix = Get_ArcBall_DX( );
+		break;
+
+		case WMTYPE::JOINT1:
+			WorldMatrix = Get_Link2_DX( );	// Link2 = Joint1
+		break;
+
+		case WMTYPE::JOINT2:
+			WorldMatrix = Get_Link3_DX( );	// Link3 = Joint2
 		break;
 	}
 

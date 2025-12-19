@@ -7,7 +7,7 @@
 
 
 
-#define NUM_OBJECT	2
+#define NUM_OBJECT	4	// 팔각형(광원) 1개 + 로봇팔 큐브 3개
 
 GLOBJ *myGLObj = NULL;	// GL GameObject Array
 
@@ -50,9 +50,9 @@ bool Init_GL( void )
 	const char *m_shader_File = "./cpp/shaders/GL_ALL.glsl";
 	
 
-	/// Object #0 ////////////
+	/// Object #0 - 팔각형 (광원 역할, 360도 회전) ////////////
 	myGLObj[0].Select_Shader_Types( VSTYPE::COLOR_ONLY, WMTYPE::ORBIT );
-	
+
 	MESH *mesh = new MESH;
 	mesh->Load_OBJ( "./cpp/assets/octahedron.obt" );
 		myGLObj[0].Setup_V_Buffers_from_Mesh( mesh );
@@ -61,15 +61,37 @@ bool Init_GL( void )
 	myGLObj[0].Setup_Shader( m_shader_File , NULL );
 
 
-	/// Object #1 ////////////
+	/// Object #1 - 로봇팔 Link1 (베이스, ArcBall로 전체 회전) ////////////
 	myGLObj[1].Select_Shader_Types( VSTYPE::PHONG, WMTYPE::ARCBALL );
 
 	mesh = new MESH;
-	mesh->Load_OBJ( "./cpp/assets/cube_idx.obt" );
+	mesh->Load_OBJ( "./cube_assets/cube.obt" );
 		myGLObj[1].Setup_V_Buffers_from_Mesh( mesh );
 	delete mesh;
 
-	myGLObj[1].Setup_Shader( m_shader_File , "./cpp/assets/opengl_power.jpg" );
+	myGLObj[1].Setup_Shader( m_shader_File , "./cube_assets/cube1.jpg" );
+
+
+	/// Object #2 - 로봇팔 Link2 (Joint1, Q/E로 회전) ////////////
+	myGLObj[2].Select_Shader_Types( VSTYPE::PHONG, WMTYPE::JOINT1 );
+
+	mesh = new MESH;
+	mesh->Load_OBJ( "./cube_assets/cube.obt" );
+		myGLObj[2].Setup_V_Buffers_from_Mesh( mesh );
+	delete mesh;
+
+	myGLObj[2].Setup_Shader( m_shader_File , "./cube_assets/cube2.jpg" );
+
+
+	/// Object #3 - 로봇팔 Link3 (Joint2, Z/C로 회전) ////////////
+	myGLObj[3].Select_Shader_Types( VSTYPE::PHONG, WMTYPE::JOINT2 );
+
+	mesh = new MESH;
+	mesh->Load_OBJ( "./cube_assets/cube.obt" );
+		myGLObj[3].Setup_V_Buffers_from_Mesh( mesh );
+	delete mesh;
+
+	myGLObj[3].Setup_Shader( m_shader_File , "./cube_assets/cube3.jpg" );
 
 		
 	

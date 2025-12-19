@@ -14,9 +14,37 @@ void error_callback(int error, const char* description)
 }
 
 
+// 로봇팔 관절 회전 함수 (User_Input.cpp에서 정의)
+void Rotate_Joint1( float direction );
+void Rotate_Joint2( float direction );
+
 void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
 	if ( key == GLFW_KEY_ESCAPE && action == GLFW_PRESS )		glfwSetWindowShouldClose(window, GLFW_TRUE);
+
+	// 로봇팔 관절 회전 키 입력 (PRESS 또는 REPEAT일 때 반응)
+	if ( action == GLFW_PRESS || action == GLFW_REPEAT )
+	{
+		switch( key )
+		{
+			case GLFW_KEY_Q:	// Joint1 +방향 회전
+				Rotate_Joint1( 1.0f );
+				cout << "Joint1 rotate +\n";
+				break;
+			case GLFW_KEY_E:	// Joint1 -방향 회전
+				Rotate_Joint1( -1.0f );
+				cout << "Joint1 rotate -\n";
+				break;
+			case GLFW_KEY_Z:	// Joint2 +방향 회전
+				Rotate_Joint2( 1.0f );
+				cout << "Joint2 rotate +\n";
+				break;
+			case GLFW_KEY_C:	// Joint2 -방향 회전
+				Rotate_Joint2( -1.0f );
+				cout << "Joint2 rotate -\n";
+				break;
+		}
+	}
 }
 
 

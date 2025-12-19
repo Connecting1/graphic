@@ -117,22 +117,22 @@ void GL_Setup_Textures( GLuint &m_Texture , const char *filename );
 
 void GLOBJ::Setup_Shader( const char* shader_file, const char* tex_file )
 {
-    // 1) ÅëÇÕ ½¦ÀÌ´õ ÆÄÀÏ ÇÏ³ª¸¸ ÀÐ´Â´Ù (VS+FS °øÅë ÄÚµå)
+    // 1) ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ì´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ï³ï¿½ï¿½ï¿½ ï¿½Ð´Â´ï¿½ (VS+FS ï¿½ï¿½ï¿½ï¿½ ï¿½Úµï¿½)
     std::string shader_string = Read_File_String(shader_file);
     const char* shader_src = shader_string.c_str();
 
-    // 2) Vertex Shader »ý¼º
+    // 2) Vertex Shader ï¿½ï¿½ï¿½ï¿½
     GLuint vs_ID = glCreateShader(GL_VERTEX_SHADER);
 
-    // prefix: version + VERTEX_SHADER define -- C/C++ ¹®ÀÚ¿­ ¸®ÅÍ·² ÀÚµ¿ °áÇÕ
+    // prefix: version + VERTEX_SHADER define -- C/C++ ï¿½ï¿½ï¿½Ú¿ï¿½ ï¿½ï¿½ï¿½Í·ï¿½ ï¿½Úµï¿½ ï¿½ï¿½ï¿½ï¿½
     const char* vs_prefix = "#version 460 core\n"
 							"#define VERTEX_SHADER\n";
 
     const GLchar* vs_srcs[] = { vs_prefix, shader_src };
-    glShaderSource(vs_ID, 2, vs_srcs, nullptr);		// prefix¿Í ³ª¸ÓÁö 2°³ ¹®ÀÚ¿­À» ºÙ¿©¶ó
+    glShaderSource(vs_ID, 2, vs_srcs, nullptr);		// prefixï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 2ï¿½ï¿½ ï¿½ï¿½ï¿½Ú¿ï¿½ï¿½ï¿½ ï¿½Ù¿ï¿½ï¿½ï¿½
     glCompileShader(vs_ID);
 
-    // 3) Fragment Shader »ý¼º
+    // 3) Fragment Shader ï¿½ï¿½ï¿½ï¿½
     GLuint fs_ID = glCreateShader(GL_FRAGMENT_SHADER);
 
     const char* fs_prefix = "#version 460 core\n"
@@ -142,24 +142,24 @@ void GLOBJ::Setup_Shader( const char* shader_file, const char* tex_file )
     glShaderSource(fs_ID, 2, fs_srcs, nullptr);
     glCompileShader(fs_ID);
 
-    // 4) Program ¸µÅ©
+    // 4) Program ï¿½ï¿½Å©
     shaderProgram = glCreateProgram();
     glAttachShader(shaderProgram, vs_ID);
     glAttachShader(shaderProgram, fs_ID);
     glLinkProgram(shaderProgram);
 
-    // 5) ¿¡·¯ Ã¼Å© (±âÁ¸ ÇÔ¼ö Àç»ç¿ë)
+    // 5) ï¿½ï¿½ï¿½ï¿½ Ã¼Å© (ï¿½ï¿½ï¿½ï¿½ ï¿½Ô¼ï¿½ ï¿½ï¿½ï¿½ï¿½)
     Check_Shader_Compile_Error(vs_ID, fs_ID, shaderProgram);
 
-    // 6) Shader object´Â Program¿¡ ºÙ¾úÀ¸´Ï »èÁ¦
+    // 6) Shader objectï¿½ï¿½ Programï¿½ï¿½ ï¿½Ù¾ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     glDeleteShader(vs_ID);
     glDeleteShader(fs_ID);
 
-    // 7) UBO »ý¼º ¹× shaderProgram¿¡ ¹ÙÀÎµù
-    //    (¾Õ¿¡¼­ ¸¸µç Create_and_Bind_UBO(program) ±×´ë·Î Àç»ç¿ë)
+    // 7) UBO ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ shaderProgramï¿½ï¿½ ï¿½ï¿½ï¿½Îµï¿½
+    //    (ï¿½Õ¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Create_and_Bind_UBO(program) ï¿½×´ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
     this->UBO = Create_and_Bind_UBO(this->shaderProgram);
 
-    // 8) ÅØ½ºÃ³ ·Îµå
+    // 8) ï¿½Ø½ï¿½Ã³ ï¿½Îµï¿½
     if (tex_file)	GL_Setup_Textures(this->texture, tex_file);
 }
 
@@ -219,7 +219,7 @@ mat4 Orbit_Motion( void )
 
 
 
-// GLSLÀÇ CB_InLoop ¿Í std140 ±ÔÄ¢¿¡ ¸ÂÃá CPU-side ±¸Á¶Ã¼
+// GLSLï¿½ï¿½ CB_InLoop ï¿½ï¿½ std140 ï¿½ï¿½Ä¢ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ CPU-side ï¿½ï¿½ï¿½ï¿½Ã¼
 struct alignas(16) UBO_InLoop
 {
     glm::mat4 MVP;				// mat4 (64 byte)
@@ -239,24 +239,24 @@ struct alignas(16) UBO_InLoop
 	// Flag
     int is_Tex_Global = 0;		// 4 byte
     int is_Light = 0;			// 4 byte
-    int _pad2[2];				// 8 byte ¡æ ÀüÃ¼ 16 byte ½½·Ô
+    int _pad2[2];				// 8 byte ï¿½ï¿½ ï¿½ï¿½Ã¼ 16 byte ï¿½ï¿½ï¿½ï¿½
 };
 
 static_assert(sizeof(UBO_InLoop) % 16 == 0, "UBO size must be 16x byte aligned");
 
 GLuint Create_and_Bind_UBO( GLuint program )
 {
-	// 1) UBO »ý¼º
+	// 1) UBO ï¿½ï¿½ï¿½ï¿½
     GLuint ubo = 0;
     glGenBuffers(1, &ubo);
     glBindBuffer(GL_UNIFORM_BUFFER, ubo);
     glBufferData(GL_UNIFORM_BUFFER, sizeof(UBO_InLoop), nullptr, GL_DYNAMIC_DRAW);
     glBindBuffer(GL_UNIFORM_BUFFER, 0);
 
-    // 2) UBO ¸¦ binding point 0 ¹ø¿¡ ¿¬°á
+    // 2) UBO ï¿½ï¿½ binding point 0 ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     glBindBufferBase(GL_UNIFORM_BUFFER, 0, ubo);
 
-    // 3) shader program ÀÇ uniform block "CB_InLoop" ¸¦ binding=0 ¿¡ ¸ÅÄª
+    // 3) shader program ï¿½ï¿½ uniform block "CB_InLoop" ï¿½ï¿½ binding=0 ï¿½ï¿½ ï¿½ï¿½Äª
 	const char *bname = "UBO_InLoop";
     GLuint blockIndex = glGetUniformBlockIndex(program, bname);
 
@@ -264,7 +264,7 @@ GLuint Create_and_Bind_UBO( GLuint program )
     else 
         glUniformBlockBinding( program, blockIndex, 0 );    
 
-    return ubo;   // ·»´õ ·çÇÁ¿¡¼­ ¾÷µ¥ÀÌÆ®ÇÒ ¶§ ÇÊ¿äÇÏ¹Ç·Î ¹ÝÈ¯
+    return ubo;   // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ ï¿½Ê¿ï¿½ï¿½Ï¹Ç·ï¿½ ï¿½ï¿½È¯
 }
 
 
@@ -292,20 +292,29 @@ static vec4 g_lightPos = vec4(0.0f, 0.0f, 0.0f, 1.0f);
 
 mat4 Get_ArcBall( void );	// World Matrix for the object controlled by ArcBall in User_Input.cpp
 
+// ë¡œë´‡íŒ” Link World Matrix getter (User_Input.cppì—ì„œ ì •ì˜)
+mat4 Get_Link1_WorldMatrix( void );
+mat4 Get_Link2_WorldMatrix( void );
+mat4 Get_Link3_WorldMatrix( void );
+
 void GLOBJ::Update_Shader( void )
 {
-	
+
 	mat4 WorldMatrix = mat4(1.0);
 
 	// Motion Type
 	switch( motionKind )
 	{
-		case WMTYPE::ORBIT:			
+		case WMTYPE::ORBIT:
 			WorldMatrix = Orbit_Motion( );
 			g_lightPos =  WorldMatrix * vec4(0.0f, 0.0f, 0.0f, 1.0f);	// for moving light pos
 		break;
 
 		case WMTYPE::ARCBALL:		WorldMatrix = Get_ArcBall();		break;
+
+		case WMTYPE::JOINT1:		WorldMatrix = Get_Link2_WorldMatrix();	break;	// Link2 = Joint1
+
+		case WMTYPE::JOINT2:		WorldMatrix = Get_Link3_WorldMatrix();	break;	// Link3 = Joint2
 	}
 
 		
@@ -348,9 +357,9 @@ void GLOBJ::Update_Shader( void )
 	// Send Ubuf data to shader
 	// Bind this->UBO
 	glBindBuffer( GL_UNIFORM_BUFFER, this->UBO );
-		// ¹ÙÀÎµùµÈ ¹öÆÛÀÇ 0¹ø ¿ÀÇÁ¼ÂºÎÅÍ sizeof(UBO_InLoop) ¸¸Å­À» &cbuf ³»¿ëÀ¸·Î µ¤¾î¾¸
+		// ï¿½ï¿½ï¿½Îµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 0ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Âºï¿½ï¿½ï¿½ sizeof(UBO_InLoop) ï¿½ï¿½Å­ï¿½ï¿½ &cbuf ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½î¾¸
 		glBufferSubData( GL_UNIFORM_BUFFER, 0, sizeof(UBO_InLoop), &cbuf);
-		// uniform buffer binding slot 0¹ø (layout(std140, binding = 0)) ¿¡ this->UBO¸¦ ²È´Â´Ù
+		// uniform buffer binding slot 0ï¿½ï¿½ (layout(std140, binding = 0)) ï¿½ï¿½ this->UBOï¿½ï¿½ ï¿½È´Â´ï¿½
 		glBindBufferBase( GL_UNIFORM_BUFFER, 0, this->UBO );
 	// UnBind: this->UBO
 	glBindBuffer( GL_UNIFORM_BUFFER, 0 );

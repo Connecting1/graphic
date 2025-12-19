@@ -103,7 +103,65 @@ void On_Cursor_Move( bool IS_DX , bool is_left, double xpos, double ypos )
 // For GL
 mat4 Get_ArcBall( void ){	return drag_rotation;	}
 
-// For DX
+
+///////////////  Robot Arm Joint Rotation  ///////////////////////////////////////////
+
+// 관절 회전 각도 (라디안)
+static float joint1_angle = 0.0f;	// 첫 번째 관절 (Q/E)
+static float joint2_angle = 0.0f;	// 두 번째 관절 (Z/C)
+
+const float JOINT_ROTATION_SPEED = 0.05f;	// 회전 속도
+
+// 관절 각도 getter
+float Get_Joint1_Angle( void ) { return joint1_angle; }
+float Get_Joint2_Angle( void ) { return joint2_angle; }
+
+// 관절 회전 함수 (키 입력에서 호출)
+void Rotate_Joint1( float direction ) { joint1_angle += direction * JOINT_ROTATION_SPEED; }
+void Rotate_Joint2( float direction ) { joint2_angle += direction * JOINT_ROTATION_SPEED; }
+
+
+// 로봇팔 World Matrix 계산 (계층적 변환)
+// 큐브 크기: 1x1x1 기준, 링크 길이를 고려하여 연결
+
+// Link1 (Base) - ArcBall로 전체 회전
+mat4 Get_Link1_WorldMatrix( void )
+{
+	return drag_rotation;	// ArcBall 회전만 적용
+}
+
+// Link2 (Joint1) - Link1에 연결, Q/E로 회전
+mat4 Get_Link2_WorldMatrix( void )
+{
+	mat4 base = Get_Link1_WorldMatrix();
+
+	// Link1의 오른쪽 끝으로 이동 후 관절 회전
+	mat4 toJoint1 = translate( mat4(1.0f), vec3(1.0f, 0.0f, 0.0f) );	// 큐브 크기만큼 이동
+	mat4 jointRot = rotate( mat4(1.0f), joint1_angle, vec3(0.0f, 0.0f, 1.0f) );	// Z축 회전
+	mat4 toCenter = translate( mat4(1.0f), vec3(0.5f, 0.0f, 0.0f) );	// 큐브 중심으로
+
+	return base * toJoint1 * jointRot * toCenter;
+}
+
+// Link3 (Joint2) - Link2에 연결, Z/C로 회전
+mat4 Get_Link3_WorldMatrix( void )
+{
+	mat4 base = Get_Link1_WorldMatrix();
+
+	// Link2까지의 변환
+	mat4 toJoint1 = translate( mat4(1.0f), vec3(1.0f, 0.0f, 0.0f) );
+	mat4 joint1Rot = rotate( mat4(1.0f), joint1_angle, vec3(0.0f, 0.0f, 1.0f) );
+	mat4 link2 = translate( mat4(1.0f), vec3(1.0f, 0.0f, 0.0f) );	// Link2 길이
+
+	// Joint2 회전
+	mat4 joint2Rot = rotate( mat4(1.0f), joint2_angle, vec3(0.0f, 0.0f, 1.0f) );
+	mat4 toCenter = translate( mat4(1.0f), vec3(0.5f, 0.0f, 0.0f) );
+
+	return base * toJoint1 * joint1Rot * link2 * joint2Rot * toCenter;
+}
+
+
+// For DX (DirectX용 행렬 변환)
 #include "./glm/gtc/type_ptr.hpp"
 void Fill_Drag_Rotation( float f[16] )
 {
@@ -133,4 +191,27 @@ float Get_My_Time(void)
 	
 
 	return t;
+}
+
+
+// DX용 Link Matrix getter 함수들
+void Fill_Link1_Matrix( float f[16] )
+{
+	mat4 m = Get_Link1_WorldMatrix();
+	const float *pSource = (const float*)value_ptr(m);
+	for (int i = 0; i < 16; ++i) f[i] = pSource[i];
+}
+
+void Fill_Link2_Matrix( float f[16] )
+{
+	mat4 m = Get_Link2_WorldMatrix();
+	const float *pSource = (const float*)value_ptr(m);
+	for (int i = 0; i < 16; ++i) f[i] = pSource[i];
+}
+
+void Fill_Link3_Matrix( float f[16] )
+{
+	mat4 m = Get_Link3_WorldMatrix();
+	const float *pSource = (const float*)value_ptr(m);
+	for (int i = 0; i < 16; ++i) f[i] = pSource[i];
 }

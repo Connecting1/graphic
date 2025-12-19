@@ -30,7 +30,7 @@ IDXGISwapChain*				g_pSwapChain = nullptr;			// swapchain for Present()
 //---------------------------------------------------------------------------------------------------------------------
 
 
-#define NUM_OBJECT	2
+#define NUM_OBJECT	4	// 팔각형(광원) 1개 + 로봇팔 큐브 3개
 
 DXOBJ *myDXObj = NULL;	// DX GameObject Array
 
@@ -56,26 +56,48 @@ HRESULT InitDevice( HWND hWnd )
 	const WCHAR *m_shader_File = L"./cpp/shaders/dxPhong.fxh";
 	
 
-	/// Game Object #0 ////////////	
+	/// Game Object #0 - 팔각형 (광원 역할, 360도 회전) ////////////
 	myDXObj[0].Select_Shader_Types( VSTYPE::COLOR_ONLY, WMTYPE::ORBIT );
-	
+
 	MESH *mesh = new MESH;
-	mesh->Load_OBJ( "./cpp/assets/octahedron.obt" );			
+	mesh->Load_OBJ( "./cpp/assets/octahedron.obt" );
 		if( FAILED( hr = myDXObj[0].Setup_V_Buffers_from_Mesh( mesh ) ) )	return hr;
 	delete mesh;
 
 	if( FAILED( hr = myDXObj[0].Setup_Shader( m_shader_File ,  NULL ) ) )	return hr;
 
 
-	/// Game Object #1 ////////////
+	/// Game Object #1 - 로봇팔 Link1 (베이스, ArcBall로 전체 회전) ////////////
 	myDXObj[1].Select_Shader_Types( VSTYPE::PHONG, WMTYPE::ARCBALL );
-	
+
 	mesh = new MESH;
-	mesh->Load_OBJ( "./cpp/assets/cube_idx.obt" );
+	mesh->Load_OBJ( "./cube_assets/cube.obt" );
 		if( FAILED( hr = myDXObj[1].Setup_V_Buffers_from_Mesh( mesh ) ) )	return hr;
 	delete mesh;
 
-	if( FAILED( hr = myDXObj[1].Setup_Shader( m_shader_File ,  L"./cpp/assets/DX_Power.dds" ) ) )	return hr;
+	if( FAILED( hr = myDXObj[1].Setup_Shader( m_shader_File ,  L"./cube_assets/cube1.dds" ) ) )	return hr;
+
+
+	/// Game Object #2 - 로봇팔 Link2 (Joint1, Q/E로 회전) ////////////
+	myDXObj[2].Select_Shader_Types( VSTYPE::PHONG, WMTYPE::JOINT1 );
+
+	mesh = new MESH;
+	mesh->Load_OBJ( "./cube_assets/cube.obt" );
+		if( FAILED( hr = myDXObj[2].Setup_V_Buffers_from_Mesh( mesh ) ) )	return hr;
+	delete mesh;
+
+	if( FAILED( hr = myDXObj[2].Setup_Shader( m_shader_File ,  L"./cube_assets/cube2.dds" ) ) )	return hr;
+
+
+	/// Game Object #3 - 로봇팔 Link3 (Joint2, Z/C로 회전) ////////////
+	myDXObj[3].Select_Shader_Types( VSTYPE::PHONG, WMTYPE::JOINT2 );
+
+	mesh = new MESH;
+	mesh->Load_OBJ( "./cube_assets/cube.obt" );
+		if( FAILED( hr = myDXObj[3].Setup_V_Buffers_from_Mesh( mesh ) ) )	return hr;
+	delete mesh;
+
+	if( FAILED( hr = myDXObj[3].Setup_Shader( m_shader_File ,  L"./cube_assets/cube3.dds" ) ) )	return hr;
 
 
 		

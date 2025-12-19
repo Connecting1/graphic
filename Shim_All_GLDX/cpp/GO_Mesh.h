@@ -15,7 +15,9 @@ enum class VSTYPE
 enum class WMTYPE
 {
 	ORBIT,
-	ARCBALL
+	ARCBALL,
+	JOINT1,		// 로봇팔 관절1 (Q/E 키로 회전)
+	JOINT2		// 로봇팔 관절2 (Z/C 키로 회전)
 };
 
 
